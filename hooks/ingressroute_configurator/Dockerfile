@@ -1,4 +1,4 @@
-FROM golang:1.15-alpine
+FROM golang:1.15-alpine@sha256:b58c367d52e46cdedc25ec9cd74cadb14ad65e8db75b25e5ec117cdb227aa264
 # enable Go modules support
 ENV GO111MODULE=on
 RUN mkdir /src
