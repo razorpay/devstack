@@ -13,5 +13,8 @@ ENV AWS_PROFILE localstack
 
 COPY --from=builder /build/sqs-publisher-consumer .
 
+# SBB autofix (T2): run as a non-root user (home /home/appuser); files added above stay root-owned
+RUN addgroup -S -g 10001 appuser && adduser -S -D -u 10001 -G appuser -s /sbin/nologin appuser
+USER 10001:10001
 # executable
 CMD [ "./sqs-publisher-consumer" ]

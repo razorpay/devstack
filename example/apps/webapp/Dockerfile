@@ -12,4 +12,9 @@ COPY --from=builder /build/config/conf.default.toml /config/conf.default.toml
 
 # executable
 EXPOSE 9090
+# SBB autofix (T2): run as a non-root user (home /home/appuser); files added above stay root-owned
+RUN addgroup -S -g 10001 appuser && adduser -S -D -u 10001 -G appuser -s /sbin/nologin appuser
+USER 10001:10001
+# SBB autofix (T2): health probe from code:example/apps/webapp/main.go
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 CMD wget -q -O /dev/null http://127.0.0.1:9090/status || exit 1
 CMD [ "./crud-webapp" ]
