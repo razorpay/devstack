@@ -10,7 +10,7 @@ FROM alpine:3.14
 
 # executable
 EXPOSE 9090
-# SBB autofix (T2): run as a non-root user (home /home/appuser) with a writable workdir for the SQLite DB; binary and config stay root-owned
+# SBB autofix (T2): run as a non-root user (home /home/appuser); WORKDIR /app is owned by 10001:10001 so /app/gorm.db is writable; binary and config stay root-owned and readable
 RUN addgroup -S -g 10001 appuser && adduser -S -D -u 10001 -G appuser -s /sbin/nologin appuser \
     && mkdir -p /app/config && chown 10001:10001 /app
 WORKDIR /app
